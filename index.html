@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <div class="wrap hero">
     <div>
       <h1><span class="hand">Merry Christmas &amp; Thank you</span>듀라셀🔋,<br>고생했어!</h1>
-      <div class="dday"><b id="dday">D-7</b><span id="ddayTxt">12월 13일(일)에 열려요</span></div>
+      <div class="dday"><b id="dday">D-7</b><span id="ddayTxt">12월 13일 오후 3시에 열려요</span></div>
     </div>
     <div class="spread" aria-hidden="true">
       <div class="card c1"><svg><use href="#m-bow"/></svg></div>
@@ -274,7 +274,7 @@ dialog::backdrop{background:rgba(40,30,20,.55)}
   </div>
 </dialog>
 
-<script type="application/json" id="data">{"open":[2026,12,13,0,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
+<script type="application/json" id="data">{"open":[2026,12,13,15,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
 <script>
 {
 const CFG = JSON.parse(document.getElementById('data').textContent);
@@ -282,6 +282,8 @@ const OPEN = new Date(CFG.open[0], CFG.open[1] - 1, CFG.open[2], CFG.open[3] || 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isOpen = () => new Date() >= OPEN;
+const OPEN_MD = (() => { const h = OPEN.getHours(), m = OPEN.getMinutes(), t = h || m ? ` ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}` : '';
+  return `${OPEN.getMonth()+1}월 ${OPEN.getDate()}일${t}`; })();
 const ARTS = ['m-bow','m-tree','m-holly','m-orn','m-star','m-candy'];
 const STAMPS = ['p-dots','p-stripe','p-arc'];
 let who = null, mail = null, readSet = new Set();
@@ -305,7 +307,7 @@ function garland(){
 function header(){
   const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const openDay = new Date(OPEN.getFullYear(), OPEN.getMonth(), OPEN.getDate());
-  const d = Math.round((openDay - today) / 864e5), md = `${OPEN.getMonth()+1}월 ${OPEN.getDate()}일`;
+  const d = Math.round((openDay - today) / 864e5), md = OPEN_MD;
   $('dday').textContent = d > 0 ? 'D-' + d : 'D-day';
   $('ddayTxt').textContent = isOpen() ? '우편함이 열렸어요' : md + '에 열려요';
   $('writePanel').hidden = isOpen() || !POST || !!mail;
@@ -409,7 +411,7 @@ $('wSend').onclick = async () => {
 function finish(){
   if (!sent.includes(toName)) sent.push(toName); store.set('sent', sent); store.set('draft:' + toName, '');
   $('doneTitle').textContent = `${toName} 님께 편지를 부쳤어요`;
-  $('doneHint').textContent = `${OPEN.getMonth()+1}월 ${OPEN.getDate()}일에 ${toName} 님만 열어 볼 수 있어요.`;
+  $('doneHint').textContent = `${OPEN_MD}에 ${toName} 님만 열어 볼 수 있어요.`;
   $('alt').hidden = true; $('wForm').hidden = true; $('wDone').hidden = false; $('writePanel').scrollIntoView({behavior:'smooth', block:'start'});
 }
 $('altLink').onclick = () => { $('altDone').hidden = false; };
