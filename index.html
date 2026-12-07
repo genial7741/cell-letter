@@ -132,7 +132,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <svg class="sprig" aria-hidden="true"><use href="#m-star"/></svg>
     <h2>편지 쓰기</h2>
     <div id="wForm">
-      <p class="hint">받는 사람을 고르고 한 통씩 써 주세요. 보내고 나면 다른 셀원에게 이어서 쓸 수 있어요.</p>
+      <p class="hint" id="writeHint">받는 사람을 고르고 한 통씩 써 주세요. 보내고 나면 다른 셀원에게 이어서 쓸 수 있어요.</p>
       <p class="label">누구에게 쓸까요?</p>
       <div class="chips" id="toChips"></div>
       <input class="field" id="toIn" placeholder="받는 사람 이름" aria-label="받는 사람 이름" maxlength="20" hidden>
@@ -274,7 +274,7 @@ dialog::backdrop{background:rgba(40,30,20,.55)}
   </div>
 </dialog>
 
-<script type="application/json" id="data">{"open":[2026,12,13,15,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
+<script type="application/json" id="data">{"open":[2026,12,13,15,0],"close":[2026,12,13,14,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
 <script>
 {
 const CFG = JSON.parse(document.getElementById('data').textContent);
@@ -282,6 +282,11 @@ const OPEN = new Date(CFG.open[0], CFG.open[1] - 1, CFG.open[2], CFG.open[3] || 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isOpen = () => new Date() >= OPEN;
+// 편지 쓰기 마감: 응답을 사이트에 넣어 다시 올릴 시간을 두려고 개봉보다 앞선다(config.close, 없으면 개봉 시각)
+const CLOSE = CFG.close ? new Date(CFG.close[0], CFG.close[1] - 1, CFG.close[2], CFG.close[3] || 0, CFG.close[4] || 0) : OPEN;
+const isClosed = () => new Date() >= CLOSE;
+const hm = d => { const h = d.getHours(), m = d.getMinutes(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`; };
+const CLOSE_TXT = `${CLOSE.getMonth()+1}월 ${CLOSE.getDate()}일 ${hm(CLOSE)}`;
 const OPEN_MD = (() => { const h = OPEN.getHours(), m = OPEN.getMinutes(), t = h || m ? ` ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}` : '';
   return `${OPEN.getMonth()+1}월 ${OPEN.getDate()}일${t}`; })();
 const ARTS = ['m-bow','m-tree','m-holly','m-orn','m-star','m-candy'];
@@ -310,7 +315,7 @@ function header(){
   const d = Math.round((openDay - today) / 864e5), md = OPEN_MD;
   $('dday').textContent = d > 0 ? 'D-' + d : 'D-day';
   $('ddayTxt').textContent = isOpen() ? '우편함이 열렸어요' : md + '에 열려요';
-  $('writePanel').hidden = isOpen() || !POST || !!mail;
+  $('writePanel').hidden = isClosed() || !POST || !!mail;
   const ready = isOpen() && CFG.boxes.length;
   $('loginTitle').textContent = ready ? '내 우편함 열기' : '우편함은 아직 봉인 중이에요';
   $('loginHint').textContent = ready ? '내 이름을 누르면 나에게 온 편지가 열려요.'
@@ -395,6 +400,7 @@ $('wSend').onclick = async () => {
   const body = $('wBody').value.trim(), from = $('wFrom').value.trim();
   const err = !toName ? '받는 사람을 골라 주세요.' : body.length < 2 ? '편지 내용을 적어 주세요.' : !from ? '보내는 사람 이름을 적어 주세요. 익명을 골라도 받는 사람에게는 보이지 않아요.' : '';
   if (err) { $('wErr').textContent = err; return; }
+  if (isClosed()) { $('wErr').textContent = `편지 보내기는 ${CLOSE_TXT}에 마감됐어요.`; return; }
   $('wSend').disabled = true; $('wSend').textContent = '부치는 중…'; $('wErr').textContent = '';
   const fd = new URLSearchParams();
   fd.append(E.to, toName); fd.append(E.from, from); fd.append(E.anon, anon ? '익명으로' : '내 이름으로'); fd.append(E.body, body);
@@ -790,6 +796,7 @@ $('saveDlg').addEventListener('cancel', e => { e.preventDefault(); closeSave(); 
 
 garland(); header(); names(); drawTo();
 let state = isOpen();
+$('writeHint').textContent = `받는 사람을 고르고 한 통씩 써 주세요. 보내고 나면 다른 셀원에게 이어서 쓸 수 있어요. ${CLOSE_TXT}까지 보낼 수 있어요.`;
 setInterval(() => { if (!mail) header(); if (isOpen() !== state) { state = isOpen(); names(); } }, 30000);
 }
 </script>
