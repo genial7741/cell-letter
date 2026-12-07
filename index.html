@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리 셀 마지막 편지</title>
+<title>듀라셀🔋, 고생했어!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
    IDEA: 크림색 수채 종이 카드 한 장 한 장이 곧 편지 봉투
    PICTURE: 리본·소나무·호랑가시를 손그림 선으로, 살짝 기울어진 카드 묶음
    COLOUR and TYPE: 크림 종이 바탕, 소나무 초록, 버건디, 머스터드, 탠저린 오렌지 포인트 / Gowun Batang 제목, Nanum Pen Script 손글씨, Gowun Dodum 본문
-   LAYOUT: 한 열, 휴대폰 우선: 카드 그림 → 이름 고르기 → 비밀번호 → 내 카드들 */
+   LAYOUT: 한 열, 휴대폰 우선: 카드 그림 → 이름 고르기 → 내 카드들 */
 :root{color-scheme:light dark;--bg:light-dark(#f5eee3,#1d2621);--ink:light-dark(#3a2a20,#f1e8da);--soft:light-dark(#86705f,#b9ab98);--paper:#fffaf2;--pine:#2f5a3c;--berry:#a8312a;--mus:#d2a43c;--tan:#e0782f;--blue:#56789c;--line:light-dark(#e3d5c1,#3a4a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -69,8 +69,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <svg class="garland" aria-hidden="true"></svg>
   <div class="wrap hero">
     <div>
-      <h1><span class="hand">Merry Christmas &amp; Thank you</span>우리 셀,<br>마지막 편지</h1>
-      <p>한 사람 한 사람에게 마음을 담아 쓴 편지,<br>마지막 모임 날 각자의 우편함에서 열어요.</p>
+      <h1><span class="hand">Merry Christmas &amp; Thank you</span>듀라셀🔋,<br>고생했어!</h1>
       <div class="dday"><b id="dday">D-7</b><span id="ddayTxt">12월 13일(일)에 열려요</span></div>
     </div>
     <div class="spread" aria-hidden="true">
@@ -93,8 +92,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .chip:hover{border-color:var(--pine)}
 .chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff8ef}
 .chip[aria-pressed=true]::before{border-color:#fff8ef;background:var(--mus)}
-.pin{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.pin input{flex:1 1 180px;font:700 22px/1 "Gowun Batang",serif;letter-spacing:.3em;text-align:center;min-height:54px;border-radius:6px;border:1.5px solid #e3d5c1;background:#fff;color:#3a2a20}
 .err{color:var(--berry);font-size:15px;margin:8px 0 0}.err:empty{display:none}
 .sub{margin:10px 0 0}
 .panel .link{color:#86705f}
@@ -176,13 +173,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <section class="panel" id="loginPanel">
     <svg class="sprig" aria-hidden="true"><use href="#m-holly"/></svg>
     <h2 id="loginTitle">내 우편함 열기</h2>
-    <p class="hint" id="loginHint">내 이름을 누르고, 받은 비밀번호를 입력해 주세요.</p>
+    <p class="hint" id="loginHint">내 이름을 누르면 나에게 온 편지가 열려요.</p>
     <div class="chips" id="names"></div>
-    <form class="pin" id="pinForm" hidden>
-      <input id="pinIn" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" aria-label="비밀번호 6자리">
-      <button class="btn" id="pinBtn">열기</button>
-    </form>
-    <p class="err" id="pinErr" role="alert"></p>
     <p class="sub"><button class="link" id="demoBtn" type="button">예시 우편함 미리 보기</button></p>
   </section>
 </main>
@@ -205,11 +197,25 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .env .stamp{width:30px;height:30px;flex:none}
 .env.read::after{content:"읽음";position:absolute;right:10px;top:12px;font-size:12px;color:var(--tan);border:1px solid var(--tan);border-radius:999px;padding:0 7px}
 .empty{border:1.5px dashed var(--line);border-radius:6px;padding:26px;text-align:center;color:var(--soft);grid-column:1/-1}
+.keep{margin:0 0 22px;padding:14px 16px 16px;border:1.5px dashed var(--tan);border-radius:6px}
+.keep .hand{display:block;font-size:26px;color:var(--tan);line-height:1.1;margin:0 0 2px}
+.keep p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+.keepBtns{display:flex;flex-wrap:wrap;gap:8px}
+.keepBtns .btn{min-height:44px;padding:0 18px;font-size:15px}
 </style>
 <section class="wrap box" id="box" hidden>
   <div class="boxHead"><h2 id="boxTitle"></h2><button class="link" id="logout" type="button">나가기</button></div>
   <span class="sample" id="sampleTag" hidden>예시 편지예요</span>
   <p class="hint" id="boxHint"></p>
+  <div class="keep" id="keep" hidden>
+    <span class="hand">사진첩에 간직하기</span>
+    <p>받은 편지를 휴대폰 안에서 사진과 영상으로 만들어요. 편지는 어디에도 보내지 않아요.</p>
+    <div class="keepBtns">
+      <button class="btn" id="kRoll" type="button">롤링페이퍼 한 장</button>
+      <button class="btn ghost" id="kEach" type="button">편지별 사진</button>
+      <button class="btn ghost" id="kVid" type="button" hidden>세로 영상</button>
+    </div>
+  </div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -234,7 +240,7 @@ dialog::backdrop{background:rgba(40,30,20,.55)}
 #readDlg[open] .sheet{animation:rise .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{transform:translateY(70px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
 </style>
-<p class="foot"><span class="hand">with love, from our cell</span>편지는 받는 사람의 비밀번호로만 열려요.</p>
+<p class="foot"><span class="hand">with love, from our cell</span></p>
 
 <dialog id="readDlg">
   <div class="sheet">
@@ -246,7 +252,29 @@ dialog::backdrop{background:rgba(40,30,20,.55)}
   </div>
 </dialog>
 
-<script type="application/json" id="data">{"open":[2026,12,13,0,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"iter":210000,"boxes":[{"name":"김진희","salt":"HG8sE0HQV8aDA0rOpG/W1Q==","iv":"sPDsygbRD8QXrAAd","ct":"NpsFX8VGFNxEzlO99Hwnr/7V"},{"name":"서지나","salt":"EgDxQ/AgzMCC0/plcY+koA==","iv":"Mwy2G0QczKW2DiTo","ct":"lLKPdNXqx6DEssPTdi/uJhPZ"},{"name":"박희진","salt":"D0BIbS9tEF8TvmcwL6MBUg==","iv":"Ghyg93psVeLHQObz","ct":"Ej/nCrNs74Y3goZplT8bPwxj"},{"name":"김신애","salt":"5VQ7J+1YbY9MMsLmx7LPmA==","iv":"Y+c0Vk+Ae6HMcWJl","ct":"+IeW056yog6QJYFLjqry6GIm"},{"name":"이지원","salt":"u9NDmGT1HEOvQeXeM+PYTw==","iv":"uUn5T4KBZ8AVMST1","ct":"N/JKbFmhV7ZQM8vijQpiFkgn"},{"name":"이진아","salt":"AwXe1do6iqW+qXK7uTqahQ==","iv":"OwThqPuDO1i+nMJx","ct":"xvbtDjidTUuLpzx/p+4TQVGq"},{"name":"서보영","salt":"LkH4phPAnoRtdP/pMF/x7g==","iv":"t0sP+ecVT3BTJY5t","ct":"aD6C+rzOcg5wwne5dHSh51Sh"},{"name":"고운샘","salt":"gyidQf5XpMttCQJt5BSQAQ==","iv":"oJ34XoejcX8CUrKS","ct":"QTk3/m159UMfdXxMhb8aJN3N"},{"name":"이경외","salt":"LOF+nI5+QGtdjPYa5hpzPw==","iv":"kq406ZfgURMBYuqZ","ct":"9TzsEJ575ZZPIIziEkI3MyKM"},{"name":"김경이","salt":"waSnDy+WknAjk6NtWIigxg==","iv":"V2bz/VEjTAd85Wdy","ct":"ceAAJUsQaM7CykHWWzBMw0dY"},{"name":"마희주","salt":"QLTyJUjajdslKTWmmvQxBA==","iv":"KNY2YaYLlX5jDKPW","ct":"af7Qi1oUcGqM/h9mHwXLTC9I"},{"name":"조수진","salt":"NL2bkzgeU48p3Osyrb0Ixg==","iv":"V/Mw/Rrhk/+6QDWY","ct":"UVCmAZYh4PPFpJldesCom4rc"},{"name":"김예진","salt":"9DFnwXXX6X4+kJqKAnTZ/Q==","iv":"jkOr8Z4ldBI/t5kp","ct":"HnyYKV+ZvRjqIO6p4v34KE2P"},{"name":"조가은","salt":"u5SI1y99jz+QaO7JL3O7iw==","iv":"0oEYrGvUiEk8ctXw","ct":"HgMIqQcFAP04p8HETqTmKLnO"}]}</script>
+<style>
+#saveDlg .sheet{gap:12px;padding:22px 20px 16px}
+#saveDlg h3{margin:0;font:700 20px/1.3 "Gowun Batang",serif;color:var(--pine)}
+.sPrev{overflow:auto;max-height:56vh;border-radius:4px;background:#efe6d8;min-height:120px;display:grid;place-items:center}
+.sPrev img{display:block;width:100%;height:auto}
+.sPrev video,.sPrev canvas{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;margin:0 auto}
+.sPrev.strip{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:10px;place-items:initial}
+.sPrev.strip img{width:auto;height:min(44vh,370px);flex:none;scroll-snap-align:center;box-shadow:0 4px 10px rgba(70,45,25,.18)}
+.sBusy{margin:0;font-size:15px;color:#86705f;text-align:center}
+#saveDlg .hint{margin:0;font-size:14px;color:#86705f}
+.sActs{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}
+</style>
+<dialog id="saveDlg">
+  <div class="sheet">
+    <h3 id="sTitle"></h3>
+    <div class="sPrev" id="sPrev"></div>
+    <p class="sBusy" id="sBusy" role="status"></p>
+    <p class="hint" id="sHint"></p>
+    <div class="sActs"><button class="link" id="sShare" type="button" hidden>다른 앱으로 공유</button><button class="link" id="sClose" type="button">닫기</button><button class="btn" id="sGo" type="button" hidden>저장하기</button></div>
+  </div>
+</dialog>
+
+<script type="application/json" id="data">{"open":[2026,12,13,0,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
 <script>
 {
 const CFG = JSON.parse(document.getElementById('data').textContent);
@@ -283,8 +311,8 @@ function header(){
   $('writePanel').hidden = isOpen() || !POST || !!mail;
   const ready = isOpen() && CFG.boxes.length;
   $('loginTitle').textContent = ready ? '내 우편함 열기' : '우편함은 아직 봉인 중이에요';
-  $('loginHint').textContent = ready ? '내 이름을 누르고, 받은 비밀번호 6자리를 입력해 주세요.'
-    : md + '에 이곳에서 내 이름과 비밀번호로 나에게 온 편지만 열 수 있어요.';
+  $('loginHint').textContent = ready ? '내 이름을 누르면 나에게 온 편지가 열려요.'
+    : md + '에 이곳에서 내 이름을 누르면 나에게 온 편지를 열 수 있어요.';
   $('names').hidden = !ready;
 }
 
@@ -292,33 +320,16 @@ function names(){
   $('names').innerHTML = CFG.boxes.map((b, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="false">${esc(b.name)}</button>`).join('');
   $('names').querySelectorAll('.chip').forEach(c => c.onclick = () => {
     $('names').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-    who = CFG.boxes[+c.dataset.i]; $('pinForm').hidden = false; $('pinErr').textContent = ''; $('pinIn').value = ''; $('pinIn').focus();
+    who = CFG.boxes[+c.dataset.i]; if (isOpen()) showBox(who.name, who.list, false);
   });
 }
-
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function unlock(box, pin){
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(box.salt), iterations:CFG.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
-  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(box.iv)}, key, b64(box.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-
-$('pinForm').onsubmit = async e => {
-  e.preventDefault(); const pin = $('pinIn').value.trim();
-  if (!/^\d{6}$/.test(pin)) { $('pinErr').textContent = '비밀번호 6자리 숫자를 입력해 주세요.'; return; }
-  if (!isOpen()) { $('pinErr').textContent = '아직 열리지 않았어요.'; return; }
-  $('pinBtn').disabled = true; $('pinBtn').textContent = '여는 중…';
-  try { const list = await unlock(who, pin); showBox(who.name, list, false); }
-  catch(err) { $('pinErr').textContent = '비밀번호가 맞지 않아요. 다시 확인해 주세요.'; }
-  $('pinBtn').disabled = false; $('pinBtn').textContent = '열기';
-};
 
 function showBox(name, list, sample){
   mail = { name, list, sample }; readSet = new Set();
   $('box').hidden = false; $('loginPanel').hidden = true; $('writePanel').hidden = true; $('sampleTag').hidden = !sample;
   $('boxTitle').innerHTML = `<span class="hand">To.</span>${esc(name)} 님의 우편함`;
   $('boxHint').textContent = list.length ? `${list.length}통의 편지가 도착했어요. 카드를 눌러 열어 보세요.` : '';
+  $('keep').hidden = !list.length;
   drawBox(); $('box').scrollIntoView({behavior:'smooth'});
 }
 function drawBox(){
@@ -337,7 +348,7 @@ function read(i){
   $('readDlg').showModal(); document.querySelector('.lines').scrollTop = 0; drawBox();
 }
 $('rClose').onclick = () => $('readDlg').close();
-$('logout').onclick = () => { mail = null; $('box').hidden = true; $('grid').innerHTML = ''; who = null; $('pinForm').hidden = true; names(); header(); $('loginPanel').hidden = false; scrollTo({top:0,behavior:'smooth'}); };
+$('logout').onclick = () => { mail = null; $('box').hidden = true; $('grid').innerHTML = ''; who = null; names(); header(); $('loginPanel').hidden = false; scrollTo({top:0,behavior:'smooth'}); };
 $('demoBtn').onclick = () => showBox('나', SAMPLE, true);
 
 /* ---------- 편지 쓰기: 사이트에서 쓰고 구글폼으로 바로 제출 ---------- */
@@ -407,6 +418,373 @@ $('wAgain').onclick = () => {
   $('wDone').hidden = true; $('wForm').hidden = false; $('wBody').value = ''; $('toIn').value = '';
   toName = ''; pickTo(''); drawTo(); $('writePanel').scrollIntoView({behavior:'smooth', block:'start'});
 };
+
+/* ---------- 사진첩에 간직하기: 기기 안에서 canvas로 사진·영상을 만든다 (서버로 보내지 않음) ---------- */
+const P = {bg:'#f5eee3', paper:'#fffaf2', ink:'#3a2a20', soft:'#86705f', pine:'#2f5a3c', berry:'#a8312a', mus:'#d2a43c', tan:'#e0782f', line:'#eadfcf', dash:'#e3d5c1'};
+const FB = '"Gowun Batang", serif', FP = '"Nanum Pen Script", cursive', FD = '"Gowun Dodum", sans-serif';
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const TITLE = '듀라셀🔋, 고생했어!';
+const DATE = `${OPEN.getFullYear()}. ${OPEN.getMonth()+1}. ${OPEN.getDate()}`;
+const VMIME = (() => { try {
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return '';
+  return ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+} catch(e) { return ''; } })();
+$('kVid').hidden = !VMIME;
+
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const safe = s => String(s).replace(/[\\/:*?"<>|\s]+/g, '_');
+const toBlob = (cv, type = 'image/png') => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('blob')), type));
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r); c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath(); }
+const symC = {};
+function sym(id){
+  return symC[id] ||= new Promise(res => {
+    const s = document.getElementById(id), img = new Image();
+    img.onload = () => res(img); img.onerror = () => res(null);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s.getAttribute('viewBox')}" width="400" height="400">${s.innerHTML}</svg>`);
+  });
+}
+// 구글 한글 폰트는 글자 구간별로 나뉘어 있어서, 그릴 글자를 미리 불러 둬야 canvas에 제 글꼴로 나온다
+async function prep(texts){
+  const t = texts.join('') + 'To.From.Merry Christmas & Thank you with love, from our cell 듀라셀, 고생했어! 통 0123456789·…/';
+  await Promise.all([`400 40px ${FB}`, `700 40px ${FB}`, `40px ${FP}`, `40px ${FD}`].map(f => document.fonts.load(f, t).catch(() => {})));
+  await document.fonts.ready;
+  const arts = {};
+  for (const id of [...ARTS, 'm-star']) arts[id] = await sym(id);
+  return arts;
+}
+function wrap(c, text, maxW){
+  const out = [];
+  for (const para of String(text).replace(/\r/g, '').split('\n')) {
+    if (!para.trim()) { out.push(''); continue; }
+    let line = '';
+    for (const word of para.split(/(\s+)/)) {
+      if (!word) continue;
+      if (c.measureText(line + word).width <= maxW) { line += word; continue; }
+      if (/^\s+$/.test(word)) { out.push(line.trimEnd()); line = ''; continue; }
+      if (line.trim()) out.push(line.trimEnd());
+      let ch = Array.from(word);
+      while (c.measureText(ch.join('')).width > maxW) {
+        let k = ch.length - 1; while (k > 1 && c.measureText(ch.slice(0, k).join('')).width > maxW) k--;
+        out.push(ch.slice(0, k).join('')); ch = ch.slice(k);
+      }
+      line = ch.join('');
+    }
+    out.push(line.trimEnd());
+  }
+  while (out.length && !out[out.length - 1]) out.pop();
+  return out;
+}
+function bg(c, w, h, seed = 7){
+  c.fillStyle = P.bg; c.fillRect(0, 0, w, h);
+  const r = rnd(seed), cols = [P.pine, P.berry, P.mus];
+  for (let y = 30, row = 0; y < h; y += 64, row++) for (let x = 20 + (row % 2) * 32; x < w; x += 64) {
+    c.globalAlpha = .06 + r() * .06; c.fillStyle = cols[Math.floor(r() * 3)];
+    c.beginPath(); c.arc(x + r() * 8, y + r() * 8, 3 + r() * 3, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+function garlandC(c, W, top, star, span = 260){
+  const y = x => top + 8 + 44 * Math.sin(Math.PI * ((x % span) / span));
+  c.lineWidth = 1.2;
+  for (let x = 0; x <= W; x += 10) { c.beginPath(); c.arc(x, y(x), 4.6, 0, 7); c.fillStyle = '#b8352d'; c.fill(); c.strokeStyle = '#7c2019'; c.stroke(); }
+  for (let x = span / 2; x < W; x += span) { c.strokeStyle = '#a87e22'; c.beginPath(); c.moveTo(x, y(x) + 3); c.lineTo(x, y(x) + 16); c.stroke(); if (star) c.drawImage(star, x - 17, y(x) + 12, 34, 34); }
+  for (let x = 0; x <= W; x += span) { c.beginPath(); c.arc(x, top + 8, 6, 0, 7); c.fillStyle = P.mus; c.fill(); c.strokeStyle = '#a87e22'; c.stroke(); }
+}
+function tag(c, x, cy, text, color, s){
+  c.font = `700 ${s}px ${FD}`; c.textAlign = 'left';
+  const w = c.measureText(text).width + s * 1.3, h = s * 2;
+  rr(c, x, cy - h / 2, w, h, s * .3); c.fillStyle = color; c.fill();
+  c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(text, x + s * .65, cy + s * .06);
+  return w;
+}
+const tagW = (c, text, s) => (c.font = `700 ${s}px ${FD}`, c.measureText(text).width + s * 1.3);
+
+// 긴 편지는 여러 장으로 나눈다: 줄 수를 고르게 나누고, 장 첫머리의 빈 줄은 뺀다
+function chunk(lines, max){
+  const k = Math.max(1, Math.ceil(lines.length / Math.max(1, max))), size = Math.ceil(lines.length / k), out = [];
+  for (let j = 0; j < k; j++) { const part = lines.slice(j * size, (j + 1) * size); while (part.length > 1 && !part[0]) part.shift(); out.push(part); }
+  return out;
+}
+
+/* 롤링페이퍼: 장마다 아이폰 15 화면 크기(1179×2556). 위에 To. 이름, 아래로 작은 편지지들. 넘치면 다음 장으로 넘긴다 */
+const RW = 1179, RH = 2556;
+function cardL(c, l, cw, fs){
+  const pad = Math.round(fs * 1.15), lh = Math.round(fs * 1.72), head = Math.round(fs * 2.9);
+  c.font = `${fs}px ${FB}`; const lines = wrap(c, l.body, cw - pad * 2);
+  return {fs, pad, lh, head, lines, w: cw, h: pad + head + lines.length * lh + Math.round(fs * .9)};
+}
+function card(c, x, y, L, l, art, ang, tape, r){
+  const cw = L.w;
+  c.save(); c.translate(x + cw / 2, y + L.h / 2); c.rotate(ang); c.translate(-cw / 2, -L.h / 2);
+  c.shadowColor = 'rgba(70,45,25,.2)'; c.shadowBlur = 28; c.shadowOffsetY = 12;
+  rr(c, 0, 0, cw, L.h, 6); c.fillStyle = P.paper; c.fill();
+  c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+  const fs = L.fs, s = fs * 3.1;
+  if (art) c.drawImage(art, cw - s * .8, -s * .3, s, s);
+  const hy = L.pad + fs * .95, tw = tag(c, L.pad, hy, 'From.', P.pine, Math.round(fs * .56));
+  c.font = `${Math.round(fs * 1.75)}px ${FP}`; c.fillStyle = P.pine; c.textBaseline = 'middle';
+  const nmax = cw - L.pad * 2 - tw - s * .6 - (L.pages > 1 ? fs * 2.2 : 0);
+  c.fillText(l.from, L.pad + tw + fs * .45, hy + fs * .08, nmax);
+  if (L.pages > 1) { const nx = L.pad + tw + fs * .45 + Math.min(c.measureText(l.from).width, nmax) + fs * .5; c.font = `${Math.round(fs * 1.3)}px ${FP}`; c.fillStyle = P.soft; c.fillText(`${L.page}/${L.pages}`, nx, hy + fs * .08); }
+  c.font = `${fs}px ${FB}`; c.textBaseline = 'alphabetic';
+  const top = L.pad + L.head;
+  L.lines.forEach((t, k) => { const ly = top + k * L.lh; c.fillStyle = P.line; c.fillRect(L.pad, ly + L.lh - 2, cw - L.pad * 2, 2); c.fillStyle = P.ink; c.fillText(t, L.pad, ly + L.lh * .72); });
+  const tw2 = cw * .3, th = fs * 1.25;
+  c.translate(cw / 2, 2); c.rotate((r() - .5) * .16);
+  c.globalAlpha = .8; c.fillStyle = tape; c.fillRect(-tw2 / 2, -th / 2, tw2, th);
+  c.globalAlpha = .28; c.fillStyle = '#fff'; for (let k = -tw2 / 2 + 6; k < tw2 / 2 - 6; k += 18) c.fillRect(k, -th / 2, 7, th);
+  c.restore();
+}
+function titleBlock(c, W, y, name, n, arts, part = ''){
+  const cx = W / 2;
+  if (arts['m-bow']) c.drawImage(arts['m-bow'], cx - 80, y, 160, 160);
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.font = `56px ${FP}`; c.fillStyle = P.tan; c.fillText('Merry Christmas & Thank you', cx, y + 205);
+  const ts = 34, tw = tagW(c, 'To.', ts), gap = 26;
+  c.font = `170px ${FP}`; const nw = Math.min(c.measureText(name).width, W - 640), x0 = cx - (tw + gap + nw) / 2;
+  tag(c, x0, y + 300, 'To.', P.tan, ts);
+  c.font = `170px ${FP}`; c.fillStyle = P.berry; c.textAlign = 'left'; c.textBaseline = 'middle';
+  c.fillText(name, x0 + tw + gap, y + 308, nw);
+  if (arts['m-holly']) { c.drawImage(arts['m-holly'], x0 - 200, y + 220, 170, 170); c.drawImage(arts['m-holly'], x0 + tw + gap + nw + 30, y + 220, 170, 170); }
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `34px ${FB}`; c.fillStyle = P.soft;
+  c.fillText(`${TITLE} · ${DATE} · 편지 ${n}통${part}`, cx, y + 440);
+  c.textAlign = 'left';
+}
+function rollHead(c, W, name, n, arts, part){ // 장마다 위쪽에 들어가는 작은 제목
+  const cx = W / 2;
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.font = `46px ${FP}`; c.fillStyle = P.tan; c.fillText('Merry Christmas & Thank you', cx, 190);
+  const ts = 28, tw = tagW(c, 'To.', ts), gap = 20;
+  c.font = `128px ${FP}`; const nw = Math.min(c.measureText(name).width, W - 520), x0 = cx - (tw + gap + nw) / 2;
+  tag(c, x0, 296, 'To.', P.tan, ts);
+  c.font = `128px ${FP}`; c.fillStyle = P.berry; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(name, x0 + tw + gap, 302, nw);
+  if (arts['m-holly']) { c.drawImage(arts['m-holly'], x0 - 150, 236, 125, 125); c.drawImage(arts['m-holly'], x0 + tw + gap + nw + 25, 236, 125, 125); }
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `29px ${FB}`; c.fillStyle = P.soft;
+  c.fillText(`${TITLE} · ${DATE} · 편지 ${n}통${part}`, cx, 416);
+  c.textAlign = 'left';
+}
+async function rollingPaper(name, list){
+  const arts = await prep([name, ...list.map(l => l.from + l.body)]);
+  const M = 58, G = 40, fs = 34, HEAD = 470, FOOT = 160, AREA = RH - HEAD - FOOT, cv = document.createElement('canvas'), c = cv.getContext('2d');
+  const cols = list.length === 1 ? 1 : 2, colW = Math.floor((RW - 2 * M - G) / 2), left = (RW - cols * colW - (cols - 1) * G) / 2;
+  const Ps = []; // 긴 편지는 작은 편지지 여러 장으로 나눈다(한 장이 한 단 높이를 넘지 않게)
+  list.forEach((l, i) => {
+    const L = cardL(c, l, colW, fs), max = Math.floor((AREA - 60 - L.pad - L.head - fs * .9) / L.lh), ch = chunk(L.lines, max);
+    ch.forEach((lines, p) => Ps.push({...L, lines, h: L.pad + L.head + lines.length * L.lh + Math.round(fs * .9), l, i, page:p + 1, pages:ch.length}));
+  });
+  const pages = []; let cur = null; // 들어갈 자리가 있는 단 중 가장 짧은 단에 차례로 붙이고, 어디에도 안 들어가면 다음 장
+  for (const P0 of Ps) {
+    let k = -1;
+    if (cur) cur.hs.forEach((h, j) => { if (h + P0.h <= AREA - 20 && (k < 0 || h < cur.hs[k])) k = j; });
+    if (k < 0) { cur = {hs: Array.from({length:cols}, (_, j) => j % 2 ? 36 : 0), items: []}; pages.push(cur); k = 0; }
+    cur.items.push({L:P0, x:left + k * (colW + G), y:cur.hs[k]}); cur.hs[k] += P0.h + G;
+  }
+  const r = rnd(97), tapes = ['#d2a43c', '#c4433a', '#6a9a6f', '#e0782f'], files = [];
+  cv.width = RW; cv.height = RH;
+  for (const [si, pg] of pages.entries()) {
+    bg(c, RW, RH, 5 + si); garlandC(c, RW, 0, arts['m-star'], 240);
+    rollHead(c, RW, name, list.length, arts, pages.length > 1 ? ` · ${si + 1}/${pages.length}장` : '');
+    const used = Math.max(...pg.hs) - G, y0 = HEAD + Math.max(0, (AREA - used) / 2);
+    for (const it of pg.items) { const L = it.L, a = Math.min(.04, 30 / L.h) * (r() * 2 - 1); card(c, it.x, y0 + it.y, L, L.l, arts[ARTS[L.i % ARTS.length]], a, tapes[L.i % 4], r); }
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `52px ${FP}`; c.fillStyle = P.tan; c.fillText('with love, from our cell', RW / 2, RH - 62);
+    if (arts['m-tree']) { c.drawImage(arts['m-tree'], RW / 2 - 330, RH - 140, 90, 90); c.drawImage(arts['m-tree'], RW / 2 + 240, RH - 140, 90, 90); }
+    c.textAlign = 'left';
+    files.push(new File([await toBlob(cv)], `To_${safe(name)}_롤링페이퍼${pages.length > 1 ? '_' + String(si + 1).padStart(2, '0') : ''}.png`, {type:'image/png'}));
+  }
+  cv.width = cv.height = 0; return files;
+}
+
+/* 편지지 한 장: 편지 읽기 화면(#readDlg)과 같은 모양 */
+function sheetL(c, body, sw, fs){
+  const pad = Math.round(fs * 1.5), lh = Math.round(fs * 2), toH = Math.round(fs * 2.6), fromH = Math.round(fs * 3.4);
+  c.font = `${fs}px ${FB}`; const lines = wrap(c, body, sw - pad * 2);
+  const fixed = pad + toH + Math.round(fs * .5) + fromH + Math.round(pad * .7);
+  return {fs, pad, lh, lines, toH, fromH, fixed, h: fixed + lines.length * lh};
+}
+function sheet(c, x, y, sw, h, L, name, from, art){
+  c.save(); c.translate(x, y);
+  c.shadowColor = 'rgba(40,25,15,.22)'; c.shadowBlur = 50; c.shadowOffsetY = 22;
+  rr(c, 0, 0, sw, h, 8); c.fillStyle = P.paper; c.fill();
+  c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+  const fs = L.fs, pad = L.pad, ts = Math.round(fs * .62), ns = Math.round(fs * 2);
+  const ty = pad + L.toH * .42, tw = tag(c, pad, ty, 'To.', P.tan, ts);
+  c.font = `${ns}px ${FP}`; c.fillStyle = P.berry; c.textBaseline = 'middle';
+  c.fillText(name, pad + tw + fs * .5, ty + fs * .1, sw - pad * 2 - tw - fs * 4);
+  const top = pad + L.toH + Math.round(fs * .5), bottom = h - L.fromH - Math.round(pad * .7);
+  c.font = `${fs}px ${FB}`; c.textBaseline = 'alphabetic';
+  for (let ly = top, k = 0; ly + L.lh <= bottom + 1; ly += L.lh, k++) {
+    c.fillStyle = P.line; c.fillRect(pad, ly + L.lh - 2, sw - pad * 2, 2);
+    if (L.lines[k] != null) { c.fillStyle = P.ink; c.fillText(L.lines[k], pad, ly + L.lh * .7); }
+  }
+  const dy = bottom + Math.round(fs * .6);
+  c.strokeStyle = P.dash; c.lineWidth = 2; c.setLineDash([8, 7]); c.beginPath(); c.moveTo(pad, dy); c.lineTo(sw - pad, dy); c.stroke(); c.setLineDash([]);
+  const fy = dy + (h - dy) * .48, gw = tagW(c, 'From.', ts);
+  c.font = `${ns}px ${FP}`; const nw = Math.min(c.measureText(from).width, sw * .6);
+  tag(c, sw - pad - nw - fs * .5 - gw, fy, 'From.', P.pine, ts);
+  c.font = `${ns}px ${FP}`; c.fillStyle = P.pine; c.textBaseline = 'middle'; c.fillText(from, sw - pad - nw, fy + fs * .1, nw);
+  if (L.pages > 1) { c.font = `${Math.round(ns * .7)}px ${FP}`; c.fillStyle = P.soft; c.fillText(`${L.page} / ${L.pages}`, pad, fy + fs * .1); }
+  if (art) { const s = fs * 5; c.translate(sw - s * .3, s * .02); c.rotate(.21); c.drawImage(art, -s / 2, -s / 2, s, s); }
+  c.restore();
+}
+async function letterImages(name, list){
+  const arts = await prep([name, ...list.map(l => l.from + l.body)]);
+  const W = 1080, sw = 940, TOP = 210, BOT = 130, PH = 2340, out = []; // 한 장은 휴대폰 화면 비율(1080×2340)까지, 넘치면 여러 장
+  const cv = document.createElement('canvas'), c = cv.getContext('2d');
+  for (const [i, l] of list.entries()) {
+    const L = sheetL(c, l.body, sw, 34), ch = chunk(L.lines, Math.floor((PH - TOP - BOT - L.fixed) / L.lh));
+    for (const [p, lines] of ch.entries()) {
+      const Lp = {...L, lines, page:p + 1, pages:ch.length, h:L.fixed + lines.length * L.lh}, H = Math.max(1350, Lp.h + TOP + BOT);
+      cv.width = W; cv.height = H; bg(c, W, H, i + 3); garlandC(c, W, 0, arts['m-star'], 270);
+      sheet(c, (W - sw) / 2, TOP, sw, H - TOP - BOT, Lp, name, l.from, arts[ARTS[i % ARTS.length]]);
+      c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `46px ${FP}`; c.fillStyle = P.tan;
+      c.fillText(`${TITLE} · ${DATE}`, W / 2, H - 50); c.textAlign = 'left';
+      out.push(new File([await toBlob(cv)], `To_${safe(name)}_${String(i + 1).padStart(2, '0')}_From_${safe(l.from)}${ch.length > 1 ? '_' + (p + 1) : ''}.png`, {type:'image/png'}));
+    }
+  }
+  cv.width = cv.height = 0;
+  return out;
+}
+
+/* 세로 9:16 영상: 편지가 한 장씩 플래시처럼 넘어간다 (canvas + MediaRecorder) */
+const VW = 1080, VH = 1920;
+function letterSlide(name, s, from, arts){
+  const sw = 900, m = 120, h = Math.max(1000, s.L.h), cv = document.createElement('canvas'), c = cv.getContext('2d');
+  cv.width = sw + m * 2; cv.height = h + m * 2;
+  sheet(c, m, m, sw, h, s.L, name, from, arts[ARTS[s.i % ARTS.length]]);
+  return cv;
+}
+async function makeVideo(name, list, show, progress, aborted){
+  const arts = await prep([name, ...list.map(l => l.from + l.body)]);
+  const base = document.createElement('canvas'); base.width = VW; base.height = VH;
+  const b = base.getContext('2d'); bg(b, VW, VH, 11); garlandC(b, VW, 0, arts['m-star'], 270);
+  b.textAlign = 'center'; b.font = `48px ${FP}`; b.fillStyle = P.tan; b.fillText(`${TITLE} · ${DATE}`, VW / 2, VH - 70);
+  const cv = document.createElement('canvas'); cv.width = VW; cv.height = VH; const c = cv.getContext('2d');
+  show(cv);
+  const r = rnd(31), slides = [{kind:'intro', dur:2.4}];
+  const mc = document.createElement('canvas').getContext('2d'), maxH = 1460;
+  list.forEach((l, i) => { // 한 화면에 안 들어가는 편지는 여러 장면으로 나눈다(잘리지 않게)
+    let L = sheetL(mc, l.body, 900, 40); if (L.h > maxH) L = sheetL(mc, l.body, 900, 36);
+    const ch = chunk(L.lines, Math.floor((maxH - L.fixed) / L.lh)), ang = (r() * 2 - 1) * .04;
+    ch.forEach((lines, p) => slides.push({kind:'letter', i, L:{...L, lines, page:p + 1, pages:ch.length, h:L.fixed + lines.length * L.lh},
+      dur:2.4 + Math.min(1.4, lines.join('').length / 260), ang:p % 2 ? -ang : ang}));
+  });
+  slides.push({kind:'outro', dur:2.8});
+  let t0 = 0; slides.forEach((s, k) => { s.k = k; s.start = t0; t0 += s.dur; }); const total = t0;
+  const cache = new Map();
+  const slideCv = s => { if (!cache.has(s.k)) { cache.set(s.k, letterSlide(name, s, list[s.i].from, arts)); for (const k of cache.keys()) if (k < s.k - 1) { const x = cache.get(k); x.width = x.height = 0; cache.delete(k); } } return cache.get(s.k); };
+  const ease = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+  const putSheet = (s, alpha, scale, dAng) => { const sc = slideCv(s); c.save(); c.globalAlpha = alpha; c.translate(VW / 2, VH / 2 + 10); c.rotate(s.ang + dAng); c.scale(scale, scale); c.drawImage(sc, -sc.width / 2, -sc.height / 2); c.restore(); };
+  function draw(t){
+    const si = Math.max(0, slides.findIndex(s => t < s.start + s.dur)), s = si < 0 ? slides[slides.length - 1] : slides[si], lt = t - s.start, e = ease(lt / .45);
+    c.drawImage(base, 0, 0);
+    if (s.kind === 'intro' || s.kind === 'outro') {
+      c.save(); c.globalAlpha = ease(lt / .6); c.translate(VW / 2, VH / 2); c.scale(.94 + .06 * e, .94 + .06 * e); c.translate(-VW / 2, -VH / 2);
+      if (s.kind === 'intro') {
+        titleBlock(c, VW, 620, name, list.length, arts);
+        if (arts['m-tree']) { c.drawImage(arts['m-tree'], 160, 1220, 200, 200); c.drawImage(arts['m-tree'], VW - 360, 1220, 200, 200); }
+      } else {
+        c.textAlign = 'center'; c.fillStyle = P.tan; c.font = `120px ${FP}`; c.fillText('with love,', VW / 2, 860); c.fillText('from our cell', VW / 2, 990);
+        c.fillStyle = P.soft; c.font = `40px ${FB}`; c.fillText(`${name} 님, 메리 크리스마스`, VW / 2, 1100); c.textAlign = 'left';
+        if (arts['m-holly']) c.drawImage(arts['m-holly'], VW / 2 - 130, 520, 260, 260);
+      }
+      c.restore();
+    } else {
+      const prev = slides[si - 1];
+      if (prev && prev.kind === 'letter' && lt < .5) putSheet(prev, 1 - lt / .5, 1, 0);
+      putSheet(s, Math.min(1, lt / .15), 1.12 - .12 * e, (1 - e) * .2);
+      c.textAlign = 'center'; c.font = `56px ${FP}`; c.fillStyle = P.berry; c.fillText(`${s.i + 1} / ${list.length}`, VW / 2, 175); c.textAlign = 'left';
+      if (lt < .25) { c.fillStyle = `rgba(255,250,240,${.75 * (1 - lt / .25)})`; c.fillRect(0, 0, VW, VH); }
+    }
+  }
+  draw(0);
+  const rec = new MediaRecorder(cv.captureStream(30), {mimeType:VMIME, videoBitsPerSecond:8e6}), chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(res => rec.onstop = res);
+  rec.start(500);
+  await new Promise(res => {
+    const t0 = performance.now();
+    (function frame(){
+      const t = (performance.now() - t0) / 1000;
+      if (aborted() || t >= total) { draw(total - .01); return res(); }
+      draw(t); progress(Math.ceil(total - t)); requestAnimationFrame(frame);
+    })();
+  });
+  await new Promise(res => setTimeout(res, 200)); rec.stop(); await stopped;
+  for (const x of cache.values()) x.width = x.height = 0;
+  if (aborted()) return null;
+  const type = VMIME.split(';')[0];
+  return [new File([new Blob(chunks, {type})], `To_${safe(name)}_편지영상.${type === 'video/mp4' ? 'mp4' : 'webm'}`, {type})];
+}
+
+/* 저장 창: 미리 보기 → 저장하기(아이폰은 공유 시트의 '이미지 저장', 그 밖에는 내려받기) */
+let saveFiles = null, saveUrls = [], saveRun = 0;
+const canShare = files => { try { return !!(navigator.canShare && navigator.canShare({files})); } catch(e) { return false; } };
+// 여러 장은 zip 파일 하나로 묶어 한 번에 내려받는다(PNG는 이미 압축돼 있어서 압축 없이 담는다)
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = ~0; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
+async function zip(files, name){
+  const enc = new TextEncoder(), head = [], cen = [], d = new Date(); let off = 0;
+  const tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const data = new Uint8Array(await f.arrayBuffer()), fn = enc.encode(f.name), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30)), e = new DataView(new ArrayBuffer(46));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [10, tm, 2], [12, dt, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, fn.length, 2]]
+      .forEach(([o, v, n]) => n === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [12, tm, 2], [14, dt, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, fn.length, 2], [42, off, 4]]
+      .forEach(([o, v, n]) => n === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
+    head.push(h, fn, data); cen.push(e, fn); off += 30 + fn.length + data.length;
+  }
+  const size = cen.reduce((a, x) => a + x.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
+  return new File([...head, ...cen, end], name, {type:'application/zip'});
+}
+let zipName = '';
+async function download(files){
+  const f = files.length > 1 ? await zip(files, zipName) : files[0];
+  const a = document.createElement('a'), u = URL.createObjectURL(f);
+  a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+function share(files){ navigator.share({files}).catch(e => { if (e.name !== 'AbortError') download(files); }); }
+function closeSave(){ saveRun++; saveFiles = null; saveUrls.forEach(u => URL.revokeObjectURL(u)); saveUrls = []; $('sPrev').innerHTML = ''; if ($('saveDlg').open) $('saveDlg').close(); }
+async function keep(kind){
+  if (!mail || !mail.list.length) return;
+  const run = ++saveRun, {name, list} = mail, video = kind === 'vid';
+  $('sTitle').textContent = kind === 'roll' ? '롤링페이퍼' : kind === 'each' ? `편지별 사진 (${list.length}통)` : '세로 영상';
+  $('sPrev').className = 'sPrev'; $('sPrev').innerHTML = ''; $('sHint').textContent = ''; $('sGo').hidden = $('sShare').hidden = true;
+  $('sBusy').textContent = video ? '영상을 준비하고 있어요…' : '사진을 만들고 있어요…'; $('sBusy').hidden = false;
+  $('saveDlg').showModal();
+  let files;
+  try {
+    files = kind === 'roll' ? await rollingPaper(name, list) : kind === 'each' ? await letterImages(name, list)
+      : await makeVideo(name, list, cv => { $('sPrev').innerHTML = ''; $('sPrev').append(cv); },
+          s => { if (run === saveRun) $('sBusy').textContent = `영상을 만들고 있어요 · ${s}초 남음. 화면을 켜 둔 채로 기다려 주세요.`; }, () => run !== saveRun);
+  } catch(e) { console.error(e); if (run === saveRun) $('sBusy').textContent = '만들지 못했어요. 다시 한 번 눌러 주세요.'; return; }
+  if (run !== saveRun || !files) return;
+  saveFiles = files; $('sPrev').innerHTML = ''; $('sBusy').hidden = true;
+  if (!video && files.length > 1) $('sPrev').className = 'sPrev strip';
+  if (!video) $('sTitle').textContent = kind === 'roll' ? `롤링페이퍼 ${files.length}장` : `편지별 사진 ${files.length}장 (${list.length}통)`;
+  for (const f of files) {
+    const u = URL.createObjectURL(f); saveUrls.push(u);
+    const el = document.createElement(video ? 'video' : 'img'); el.src = u;
+    if (video) Object.assign(el, {controls:true, muted:true, playsInline:true, loop:true, autoplay:true}); else el.alt = f.name;
+    $('sPrev').append(el);
+  }
+  const iosShare = IOS && canShare(files), many = files.length > 1;
+  zipName = `To_${safe(name)}_${kind === 'roll' ? '롤링페이퍼' : '편지별사진'}.zip`;
+  $('sGo').hidden = false; $('sGo').textContent = iosShare ? (many ? `사진첩에 ${files.length}장 한 번에 저장` : '사진첩에 저장') : many ? `${files.length}장 한 번에 내려받기` : '내려받기';
+  $('sShare').hidden = iosShare || !canShare(files) || !matchMedia('(pointer:coarse)').matches;
+  $('sHint').textContent = iosShare ? `공유 창이 뜨면 ‘${video ? '비디오 저장' : files.length > 1 ? `이미지 ${files.length}개 저장` : '이미지 저장'}’을 눌러 주세요. 사진첩에 들어가요.`
+    : IOS ? '사진을 길게 누르고 ‘사진 앱에 저장’을 눌러도 돼요.'
+    : /Android/.test(navigator.userAgent) ? (many ? `압축 파일(zip) 하나로 저장돼요. ‘내 파일’ 앱의 다운로드에서 눌러 압축을 풀면 사진 ${files.length}장이 나와요.` : '다운로드 폴더에 저장돼요. 갤러리 앱의 ‘Download’ 앨범에서 볼 수 있어요.')
+    : many ? `사진 ${files.length}장을 압축 파일(zip) 하나로 묶어 다운로드 폴더에 저장해요.` : '다운로드 폴더에 저장돼요.';
+}
+$('kRoll').onclick = () => keep('roll');
+$('kEach').onclick = () => keep('each');
+$('kVid').onclick = () => keep('vid');
+$('sGo').onclick = () => { if (!saveFiles) return; IOS && canShare(saveFiles) ? share(saveFiles) : download(saveFiles); };
+$('sShare').onclick = () => saveFiles && share(saveFiles);
+$('sClose').onclick = closeSave;
+$('saveDlg').addEventListener('cancel', e => { e.preventDefault(); closeSave(); });
 
 garland(); header(); names(); drawTo();
 let state = isOpen();
