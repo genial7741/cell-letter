@@ -274,7 +274,7 @@ dialog::backdrop{background:rgba(40,30,20,.55)}
   </div>
 </dialog>
 
-<script type="application/json" id="data">{"open":[2026,12,13,16,30],"close":[2026,12,13,14,0],"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
+<script type="application/json" id="data">{"open":[2026,12,13,16,30],"close":[2026,12,13,16,30],"sheet":{"id":"1i8iRvo0p9apS24W9IxJWHWOhEGViTbieR_ZV9ST6JU0","gid":"32062834"},"form":"https://docs.google.com/forms/d/e/1FAIpQLSc6U_jjGsZEFpFGFup-FXP4Wkw08At0BNZftluh4TpoQrdJFg/viewform","entries":{"to":"entry.366859126","from":"entry.442804031","anon":"entry.1266907013","body":"entry.608948489"},"boxes":[{"name":"김진희","list":[]},{"name":"서지나","list":[]},{"name":"박희진","list":[]},{"name":"김신애","list":[]},{"name":"이지원","list":[]},{"name":"이진아","list":[]},{"name":"서보영","list":[]},{"name":"고운샘","list":[]},{"name":"이경외","list":[]},{"name":"김경이","list":[]},{"name":"마희주","list":[]},{"name":"조수진","list":[]},{"name":"김예진","list":[]},{"name":"조가은","list":[]}]}</script>
 <script>
 {
 const CFG = JSON.parse(document.getElementById('data').textContent);
@@ -327,8 +327,39 @@ function names(){
   $('names').innerHTML = CFG.boxes.map((b, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="false">${esc(b.name)}</button>`).join('');
   $('names').querySelectorAll('.chip').forEach(c => c.onclick = () => {
     $('names').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-    who = CFG.boxes[+c.dataset.i]; if (isOpen()) showBox(who.name, who.list, false);
+    who = CFG.boxes[+c.dataset.i]; if (isOpen()) openMail(who);
   });
+}
+
+/* 구글폼 응답 시트를 개봉 순간에 바로 읽어 온다(노트북으로 다시 올리지 않아도 되게).
+   시트는 '링크가 있는 모든 사용자: 뷰어'여야 하고, gviz JSONP로 읽는다(CORS 없이 script 태그로). */
+const norm = t => String(t == null ? '' : t).replace(/\s+/g, '');
+function sheetRows(){
+  return new Promise((res, rej) => {
+    const cb = '__gv' + Date.now(), sc = document.createElement('script');
+    const done = () => { delete window[cb]; sc.remove(); clearTimeout(tm); };
+    const tm = setTimeout(() => { done(); rej(new Error('timeout')); }, 15000);
+    window[cb] = r => { done(); r && r.status !== 'error' && r.table ? res(r.table) : rej(new Error('sheet')); };
+    sc.onerror = () => { done(); rej(new Error('load')); };
+    sc.src = `https://docs.google.com/spreadsheets/d/${CFG.sheet.id}/gviz/tq?tqx=responseHandler:${cb}&headers=1${CFG.sheet.gid ? '&gid=' + CFG.sheet.gid : ''}&_=${Date.now()}`;
+    document.head.append(sc);
+  });
+}
+function sheetLetters(table, name){
+  const lab = table.cols.map(c => String(c.label || '')), col = k => lab.findIndex(x => x.includes(k));
+  const iT = col('타임스탬프'), iTo = col('받는'), iFrom = col('보내는'), iAnon = col('공개'), iBody = col('내용');
+  const late = CLOSE.getTime() + 5 * 60e3; // 마감 5분 뒤에 들어온 응답은 빼기(구글폼으로 직접 낸 것 등)
+  const cell = (r, i) => i < 0 || !r.c[i] ? '' : r.c[i].v;
+  const when = v => { const m = /Date\((\d+),(\d+),(\d+),(\d+),(\d+),(\d+)/.exec(String(v)); return m ? new Date(+m[1], +m[2], +m[3], +m[4], +m[5], +m[6]).getTime() : 0; };
+  return table.rows.filter(r => r && r.c && norm(cell(r, iTo)) === norm(name) && String(cell(r, iBody) || '').trim() && !(iT >= 0 && when(cell(r, iT)) > late))
+    .map(r => { const from = String(cell(r, iFrom) || '').trim(), anon = /익명/.test(String(cell(r, iAnon) || ''));
+      return {from: anon || !from ? '익명의 셀원' : from, body: String(cell(r, iBody)).trim()}; });
+}
+async function openMail(box){
+  if (!CFG.sheet) return showBox(box.name, box.list, false);
+  showBox(box.name, [], false); $('boxHint').textContent = '편지를 꺼내고 있어요…'; $('grid').innerHTML = '';
+  try { const t = await sheetRows(); if (who !== box || !mail) return; showBox(box.name, [...box.list, ...sheetLetters(t, box.name)], false); }
+  catch(e) { if (who !== box || !mail) return; console.error(e); $('boxHint').textContent = '편지를 불러오지 못했어요. 인터넷 연결을 확인하고 내 이름을 다시 눌러 주세요.'; $('grid').innerHTML = ''; }
 }
 
 function showBox(name, list, sample){
