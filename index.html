@@ -777,16 +777,30 @@ async function zip(files, name){
   end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, off, true);
   return new File([...head, ...cen, end], name, {type:'application/zip'});
 }
-let zipName = '';
+let zipName = '', saveOne = null;
+// 카카오톡·네이버·인스타 같은 앱 안 브라우저(안드로이드)는 내려받기를 막는다 → 크롬(인터넷 앱)으로 열게 한다
+const UA = navigator.userAgent, ANDROID = /Android/.test(UA);
+const INAPP = ANDROID && /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|BAND\/|DaumApps|Whale\/.*inapp|; wv\)/i.test(UA);
+function openOutside(){
+  const u = location.href.split('#')[0];
+  location.href = /KAKAOTALK/i.test(UA) ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u)
+    : 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+}
 async function download(files){
-  const f = files.length > 1 ? await zip(files, zipName) : files[0];
+  // 미리 묶어 둔 파일이 있으면 누른 그 순간 바로 내려받는다(기다리는 사이 브라우저가 막지 않게)
+  const f = saveOne || (files.length > 1 ? await zip(files, zipName) : files[0]);
   const a = document.createElement('a'), u = URL.createObjectURL(f);
   a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
 function share(files){ navigator.share({files}).catch(e => { if (e.name !== 'AbortError') download(files); }); }
-function closeSave(){ saveRun++; saveFiles = null; saveUrls.forEach(u => URL.revokeObjectURL(u)); saveUrls = []; $('sPrev').innerHTML = ''; if ($('saveDlg').open) $('saveDlg').close(); }
+function closeSave(){ saveRun++; saveFiles = saveOne = null; saveUrls.forEach(u => URL.revokeObjectURL(u)); saveUrls = []; $('sPrev').innerHTML = ''; if ($('saveDlg').open) $('saveDlg').close(); }
 async function keep(kind){
   if (!mail || !mail.list.length) return;
+  if (INAPP) {
+    $('sTitle').textContent = '크롬에서 저장해 주세요'; $('sPrev').className = 'sPrev'; $('sPrev').innerHTML = ''; $('sBusy').hidden = true; $('sShare').hidden = true;
+    $('sHint').textContent = '카카오톡 같은 앱 안에서는 사진·영상 저장이 막혀 있어요. 아래 버튼을 누르면 크롬(인터넷)에서 이 페이지가 열려요. 거기서 내 이름을 다시 누르고 저장해 주세요.';
+    $('sGo').hidden = false; $('sGo').textContent = '크롬으로 열기'; saveFiles = null; $('saveDlg').showModal(); return;
+  }
   const run = ++saveRun, {name, list} = mail, video = kind === 'vid';
   $('sTitle').textContent = kind === 'roll' ? '롤링페이퍼' : kind === 'each' ? `편지별 사진 (${list.length}통)` : '세로 영상';
   $('sPrev').className = 'sPrev'; $('sPrev').innerHTML = ''; $('sHint').textContent = ''; $('sGo').hidden = $('sShare').hidden = true;
@@ -810,6 +824,8 @@ async function keep(kind){
   }
   const iosShare = IOS && canShare(files), many = files.length > 1;
   zipName = `To_${safe(name)}_${kind === 'roll' ? '롤링페이퍼' : '편지별사진'}.zip`;
+  saveOne = null;
+  if (!iosShare) { $('sBusy').textContent = '저장할 파일을 묶고 있어요…'; $('sBusy').hidden = false; saveOne = many ? await zip(files, zipName) : files[0]; if (run !== saveRun) return; $('sBusy').hidden = true; }
   $('sGo').hidden = false; $('sGo').textContent = iosShare ? (many ? `사진첩에 ${files.length}장 한 번에 저장` : '사진첩에 저장') : many ? `${files.length}장 한 번에 내려받기` : '내려받기';
   $('sShare').hidden = iosShare || !canShare(files) || !matchMedia('(pointer:coarse)').matches;
   $('sHint').textContent = iosShare ? `공유 창이 뜨면 ‘${video ? '비디오 저장' : files.length > 1 ? `이미지 ${files.length}개 저장` : '이미지 저장'}’을 눌러 주세요. 사진첩에 들어가요.`
@@ -820,7 +836,7 @@ async function keep(kind){
 $('kRoll').onclick = () => keep('roll');
 $('kEach').onclick = () => keep('each');
 $('kVid').onclick = () => keep('vid');
-$('sGo').onclick = () => { if (!saveFiles) return; IOS && canShare(saveFiles) ? share(saveFiles) : download(saveFiles); };
+$('sGo').onclick = () => { if (INAPP && !saveFiles) return openOutside(); if (!saveFiles) return; IOS && canShare(saveFiles) ? share(saveFiles) : download(saveFiles); };
 $('sShare').onclick = () => saveFiles && share(saveFiles);
 $('sClose').onclick = closeSave;
 $('saveDlg').addEventListener('cancel', e => { e.preventDefault(); closeSave(); });
